@@ -36,6 +36,11 @@ variable "max_session_duration" {
   description = "Maximum session duration (in seconds) that you want to set for the specified role (between 3600 and 43200)."
   type        = number
   default     = 3600
+
+  validation {
+    condition     = var.max_session_duration >= 3600 && var.max_session_duration <= 43200
+    error_message = "The max_session_duration value must be between 3600 and 43200 seconds."
+  }
 }
 
 variable "tags" {
