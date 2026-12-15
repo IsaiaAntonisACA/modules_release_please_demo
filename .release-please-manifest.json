@@ -1,0 +1,5 @@
+{
+  "modules/s3-bucket": "0.1.0",
+  "modules/vpc": "0.1.0",
+  "modules/iam-role": "0.1.0"
+}

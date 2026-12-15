@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    "modules/s3-bucket": {
+      "release-type": "terraform-module",
+      "package-name": "s3-bucket",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "modules/vpc": {
+      "release-type": "terraform-module",
+      "package-name": "vpc",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "modules/iam-role": {
+      "release-type": "terraform-module",
+      "package-name": "iam-role",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
