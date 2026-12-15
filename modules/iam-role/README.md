@@ -45,6 +45,7 @@ module "iam_role" {
 | `managed_policy_arns` | List of managed policy ARNs | `list(string)` | `[]` | no |
 | `inline_policy` | Inline policy JSON document | `string` | `null` | no |
 | `max_session_duration` | Max session duration in seconds | `number` | `3600` | no |
+| `permissions_boundary` | ARN of the permissions boundary policy | `string` | `null` | no |
 | `tags` | Map of tags | `map(string)` | `{}` | no |
 
 ## Outputs
