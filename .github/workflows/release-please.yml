@@ -3,7 +3,8 @@ name: Release Please
 on:
   push:
     branches:
-      - main
+      - develop
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,6 +28,7 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          target-branch: develop
 
       - name: Log Release Information
         if: ${{ steps.release.outputs.releases_created == 'true' }}
