@@ -43,16 +43,16 @@ Using a dedicated GitHub App allows Release Please to open Release PRs that can 
 
 ---
 
-## 4. Add Repository Secrets & Variables
+## 4. Add Repository Secrets
 
-In your repository (`modules_release_please_demo`), go to **Settings** > **Secrets and variables** > **Actions**:
+In your repository (`modules_release_please_demo`), go to **Settings** > **Secrets and variables** > **Actions** > **Secrets** (tab):
 
-1. Under **Variables** (tab):
-   - Click **New repository variable**
+1. **`RELEASE_BOT_APP_ID`**:
+   - Click **New repository secret**
    - Name: `RELEASE_BOT_APP_ID`
-   - Value: `<Your App ID from Step 2>`
+   - Value: `<Your numeric App ID from Step 2>` (e.g., `1234567`)
 
-2. Under **Secrets** (tab):
+2. **`RELEASE_BOT_PRIVATE_KEY`**:
    - Click **New repository secret**
    - Name: `RELEASE_BOT_PRIVATE_KEY`
    - Value: Paste the entire contents of the downloaded `.pem` file (including `-----BEGIN RSA PRIVATE KEY-----` and `-----END RSA PRIVATE KEY-----`).
@@ -61,6 +61,4 @@ In your repository (`modules_release_please_demo`), go to **Settings** > **Secre
 
 ## 5. Workflow Behavior
 
-The workflow `.github/workflows/release-please.yml` dynamically checks if `vars.RELEASE_BOT_APP_ID` and `secrets.RELEASE_BOT_PRIVATE_KEY` exist:
-- **If configured**: Generates a short-lived token (1 hour lifespan) via `actions/create-github-app-token@v1` and runs Release Please with it.
-- **If not configured**: Gracefully falls back to `secrets.RELEASE_PLEASE_TOKEN` or `secrets.GITHUB_TOKEN`.
+The workflow `.github/workflows/release-please.yml` generates a short-lived GitHub App installation token (1 hour lifespan) via `actions/create-github-app-token@v1` and runs Release Please with it. Releases and PRs created by this token will trigger other GitHub Actions workflows as expected.
