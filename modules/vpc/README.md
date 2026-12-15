@@ -9,7 +9,7 @@ module "vpc" {
   source = "./modules/vpc"
 
   vpc_name             = "my-app-vpc"
-  vpc_cidr             = "10.0.0.0/16"
+  cidr_block           = "10.0.0.0/16"
   availability_zones   = ["us-east-1a", "us-east-1b"]
   public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
   private_subnet_cidrs = ["10.0.10.0/24", "10.0.11.0/24"]
@@ -26,7 +26,7 @@ module "vpc" {
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | `vpc_name` | Name identifier for the VPC | `string` | n/a | yes |
-| `vpc_cidr` | CIDR block for the VPC | `string` | n/a | yes |
+| `cidr_block` | CIDR block for the VPC | `string` | n/a | yes |
 | `availability_zones` | List of AZs to distribute subnets | `list(string)` | n/a | yes |
 | `public_subnet_cidrs` | CIDR blocks for public subnets | `list(string)` | `[]` | no |
 | `private_subnet_cidrs` | CIDR blocks for private subnets | `list(string)` | `[]` | no |
