@@ -62,3 +62,14 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "lifecycle_rules" {
+  description = "List of lifecycle rules to configure on the S3 bucket."
+  type = list(object({
+    id                                 = string
+    enabled                            = bool
+    expiration_days                    = optional(number)
+    noncurrent_version_expiration_days = optional(number)
+  }))
+  default = []
+}
