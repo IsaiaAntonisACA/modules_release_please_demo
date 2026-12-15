@@ -33,6 +33,7 @@ module "s3_bucket" {
 | `ignore_public_acls` | Ignore public ACLs | `bool` | `true` | no |
 | `restrict_public_buckets` | Restrict public bucket policies | `bool` | `true` | no |
 | `tags` | Map of tags | `map(string)` | `{}` | no |
+| `lifecycle_rules` | List of lifecycle rules | `list(object)` | `[]` | no |
 
 ## Outputs
 
