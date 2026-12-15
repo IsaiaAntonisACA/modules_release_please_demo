@@ -14,6 +14,7 @@ resource "aws_iam_role" "this" {
   path                 = var.role_path
   description          = var.role_description
   assume_role_policy   = var.assume_role_policy
+  permissions_boundary = var.permissions_boundary
   max_session_duration = var.max_session_duration
 
   tags = var.tags
