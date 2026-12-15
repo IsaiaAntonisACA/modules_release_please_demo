@@ -1,0 +1,13 @@
+{
+  "name": "release-please-bot",
+  "description": "Automated release bot for managing semantic versioning, changelogs, and release PRs using Release Please.",
+  "url": "https://github.com/googleapis/release-please-action",
+  "public": false,
+  "default_permissions": {
+    "contents": "write",
+    "pull_requests": "write",
+    "issues": "write",
+    "metadata": "read"
+  },
+  "default_events": []
+}

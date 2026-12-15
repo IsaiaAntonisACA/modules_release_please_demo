@@ -13,17 +13,23 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      - name: Generate GitHub App Token
+        id: app-token
+        if: ${{ vars.RELEASE_BOT_APP_ID != '' && secrets.RELEASE_BOT_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
       - name: Run Release Please
         id: release
         uses: googleapis/release-please-action@v4
         with:
-          # Optional custom token (e.g. PAT or GitHub App token) to allow Release PRs to trigger CI.
-          # Falls back to default GITHUB_TOKEN if not configured.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Uses the GitHub App ephemeral token if configured, falling back to custom PAT or GITHUB_TOKEN
+          token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # Optional example step showing how to inspect outputs or trigger actions when a release is published
       - name: Log Release Information
         if: ${{ steps.release.outputs.releases_created == 'true' }}
         run: |
