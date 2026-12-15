@@ -37,3 +37,8 @@ output "private_route_table_id" {
   description = "The ID of the private route table if created."
   value       = length(aws_route_table.private) > 0 ? aws_route_table.private[0].id : null
 }
+
+output "flow_log_id" {
+  description = "The ID of the Flow Log resource if created."
+  value       = length(aws_flow_log.this) > 0 ? aws_flow_log.this[0].id : null
+}

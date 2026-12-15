@@ -107,3 +107,17 @@ resource "aws_route_table_association" "private" {
   subnet_id      = aws_subnet.private[count.index].id
   route_table_id = aws_route_table.private[0].id
 }
+
+resource "aws_flow_log" "this" {
+  count           = var.enable_flow_logs ? 1 : 0
+  log_destination = var.flow_log_destination_arn
+  traffic_type    = var.flow_log_traffic_type
+  vpc_id          = aws_vpc.this.id
+
+  tags = merge(
+    var.tags,
+    {
+      "Name" = "${var.vpc_name}-flow-logs"
+    }
+  )
+}
