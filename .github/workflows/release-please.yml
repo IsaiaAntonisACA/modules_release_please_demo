@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Generate GitHub App Token
         id: app-token
-        if: ${{ vars.RELEASE_BOT_APP_ID != '' && secrets.RELEASE_BOT_PRIVATE_KEY != '' }}
+        if: ${{ vars.RELEASE_BOT_APP_ID != '' }}
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ vars.RELEASE_BOT_APP_ID }}
