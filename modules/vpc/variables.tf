@@ -42,3 +42,21 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_flow_logs" {
+  description = "Whether to enable VPC Flow Logs."
+  type        = bool
+  default     = false
+}
+
+variable "flow_log_destination_arn" {
+  description = "The ARN of the CloudWatch log group or S3 bucket destination for VPC Flow Logs."
+  type        = string
+  default     = null
+}
+
+variable "flow_log_traffic_type" {
+  description = "The type of traffic to capture in VPC Flow Logs (ALL, ACCEPT, REJECT)."
+  type        = string
+  default     = "ALL"
+}
