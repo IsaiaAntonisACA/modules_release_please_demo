@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.2](https://github.com/IsaiaAntonisACA/modules_release_please_demo/compare/s3-bucket-v0.2.1...s3-bucket-v0.2.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* workflow ([16aea49](https://github.com/IsaiaAntonisACA/modules_release_please_demo/commit/16aea498080f3a7b30cc5934b113b7bafcb875aa))
+* workflow ([69a17a3](https://github.com/IsaiaAntonisACA/modules_release_please_demo/commit/69a17a3e83ad089c5ac164d7d301ad71b80487a4))
+* workflow ([f00a447](https://github.com/IsaiaAntonisACA/modules_release_please_demo/commit/f00a447fed03dd241d2971bee58f5dafa53737ac))
+* workflow ([1ee7d0f](https://github.com/IsaiaAntonisACA/modules_release_please_demo/commit/1ee7d0f088eee5d942fad29ae61b4e816a2b35f5))
+
 ## [0.2.1](https://github.com/IsaiaAntonisACA/modules_release_please_demo/compare/s3-bucket-v0.2.0...s3-bucket-v0.2.1) (2026-12-15)
 
 
